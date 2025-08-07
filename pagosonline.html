@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pagos Online</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 6px; }
+        input[type="text"] { width: 300px; font-size: 1.2em; padding: 6px; margin-bottom: 20px; }
+        #reader { width: 400px; margin-bottom: 20px; }
+        button { padding: 10px 20px; font-size: 1em; }
+    </style>
+
+    <!-- Librería html5-qrcode -->
+    <script src="https://unpkg.com/html5-qrcode" ></script>
+</head>
+<body>
+
+    <h1>Pagos Online</h1>
+
+    <label for="barcode">Código de Barras</label>
+    <input type="text" id="barcode" name="barcode" placeholder="Escanea un QR para llenar este campo" />
+
+    <div id="reader"></div>
+
+    <button id="start-scan">Iniciar Escaneo QR</button>
+    <button id="stop-scan" disabled>Detener Escaneo</button>
+
+    <script>
+        const barcodeInput = document.getElementById('barcode');
+        const startBtn = document.getElementById('start-scan');
+        const stopBtn = document.getElementById('stop-scan');
+        const html5QrCode = new Html5Qrcode("reader");
+
+        // Función para extraer el código de barra del URL que viene en el QR
+        // Ejemplo URL: https://pagos.asjservicios.com.ar:8092/?E=7708
+        function extraerCodigoDeURL(text) {
+            try {
+                const url = new URL(text);
+                return url.searchParams.get("E"); // obtiene el valor del parámetro E
+            } catch {
+                return null; // No es un URL válido
+            }
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            // Detenemos el escaneo al detectar un QR válido
+            html5QrCode.stop().then(() => {
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }).catch(err => console.error("Error deteniendo el escáner:", err));
+
+            const codigo = extraerCodigoDeURL(decodedText);
+            if (codigo) {
+                barcodeInput.value = codigo;
+                alert("Código detectado: " + codigo);
+            } else {
+                alert("QR leído, pero no contiene un código válido en el parámetro E.");
+            }
+        }
+
+        function onScanFailure(error) {
+            // Se ignoran los errores menores de escaneo para no saturar la consola
+        }
+
+        startBtn.addEventListener('click', () => {
+            Html5Qrcode.getCameras().then(cameras => {
+                if (cameras && cameras.length) {
+                    const cameraId = cameras[0].id;
+                    html5QrCode.start(
+                        cameraId,
+                        { fps: 10, qrbox: 250 },
+                        onScanSuccess,
+                        onScanFailure
+                    );
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } else {
+                    alert("No se encontró cámara disponible.");
+                }
+            }).catch(err => {
+                alert("Error obteniendo cámaras: " + err);
+            });
+        });
+
+        stopBtn.addEventListener('click', () => {
+            html5QrCode.stop().then(() => {
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }).catch(err => alert("Error deteniendo escaneo: " + err));
+        });
+    </script>
+
+</body>
+</html>

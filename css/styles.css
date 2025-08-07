@@ -1,0 +1,55 @@
+.logo {
+  height: 100px;
+  width: auto;
+}
+
+footer a {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+}
+
+footer a i {
+  font-size: 1.5rem;
+  color: white;
+  line-height: 1;
+}
+
+.resaltada {
+  outline: 2px solid #f8c52c;
+  box-shadow: 0 0 25px #f8c52c;
+  transition: all 0.3s ease;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-image: none; /* Quitamos el ícono por defecto */
+  width: 2rem;
+  height: 2rem;
+  background-color: black; /* Fondo negro para que se vean */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M11.354 1.354a.5.5 0 0 0-.708 0L4.793 7.207a.5.5 0 0 0 0 .707l5.853 5.853a.5.5 0 0 0 .708-.707L6.207 7.5l5.147-5.146a.5.5 0 0 0 0-.707z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 1.5rem;
+}
+
+.carousel-control-next-icon {
+  transform: rotate(180deg); /* Hacemos que apunte a la derecha */
+}
+
+.carousel-item img {
+  width: 879px;
+  height: 412px;
+  object-fit: cover; /* Esto hace que la imagen se recorte si no tiene exactamente esa proporción, pero se vea bien */
+  border-radius: 8px;
+  margin: 0 auto; /* Centra horizontalmente la imagen */
+}
+
+
+
